@@ -6,7 +6,7 @@ King "C Programming: A Modern Approach", seconda edizione, confrontate con il
 libro e corrette.
 
 <p align="center">
-<img src="cover.jpg" width="203" height="250"/>
+<img src="images/cover.jpg" alt="Copertina di C Programming: A Modern Approach, seconda edizione" width="203" height="250"/>
 </p>
 
 ## Origine di questo repository
@@ -73,6 +73,16 @@ seguito da una sezione `### Solution`.
 
 Il capitolo 1 non ha esercizi; i capitoli 14, 18 e 24 non hanno progetti di
 programmazione.
+
+## Galleria
+
+I programmi sono programmi da console. Queste sono esecuzioni reali di quattro
+di essi, compilati dai sorgenti di questo repository:
+
+| | |
+|---|---|
+| <img src="images/ch06-calendar.png" width="400"><br>[`06/projects/08`](06/projects/08): calendario di un mese | <img src="images/ch08-magic-square.png" width="400"><br>[`08/projects/17`](08/projects/17): quadrato magico di ordine dispari |
+| <img src="images/ch08-random-walk.png" width="400"><br>[`08/projects/09`](08/projects/09): cammino casuale su una griglia 10 × 10 | <img src="images/ch10-seven-segment.png" width="400"><br>[`10/projects/07`](10/projects/07): numero mostrato con cifre a sette segmenti |
 
 ## Revisione e correzioni
 

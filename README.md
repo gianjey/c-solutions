@@ -6,7 +6,7 @@ Programming: A Modern Approach", second edition, checked against the book and
 corrected.
 
 <p align="center">
-<img src="cover.jpg" width="203" height="250"/>
+<img src="images/cover.jpg" alt="Cover of C Programming: A Modern Approach, second edition" width="203" height="250"/>
 </p>
 
 ## Origin of this repository
@@ -72,6 +72,16 @@ a `### Solution` section.
 
 Chapter 1 has no exercises; chapters 14, 18 and 24 have no programming
 projects.
+
+## Gallery
+
+The programs are console programs. These are real runs of four of them, built
+from the sources in this repository:
+
+| | |
+|---|---|
+| <img src="images/ch06-calendar.png" width="400"><br>[`06/projects/08`](06/projects/08): one-month calendar | <img src="images/ch08-magic-square.png" width="400"><br>[`08/projects/17`](08/projects/17): magic square of odd size |
+| <img src="images/ch08-random-walk.png" width="400"><br>[`08/projects/09`](08/projects/09): random walk on a 10 × 10 grid | <img src="images/ch10-seven-segment.png" width="400"><br>[`10/projects/07`](10/projects/07): number shown with seven-segment digits |
 
 ## Review and corrections
 
