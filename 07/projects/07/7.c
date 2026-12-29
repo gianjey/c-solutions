@@ -38,13 +38,12 @@ int main(void) {
         num_temp = temp;
     }
 
-    if (result_num / gcd == result_denom / gcd)
-        printf("Result: %d\n", result_num / gcd);
-    else if (result_num > result_denom) {
-        printf("Result: %d %d/%d\n",
-        result_num / result_denom, result_num % result_denom, result_denom);
-    } else
-        printf("Result: %d/%d\n", result_num / gcd, result_denom / gcd);
+    if (gcd < 0)
+        gcd = -gcd;
+    if (result_denom < 0)
+        gcd = -gcd; /* keeps the sign on the numerator */
+
+    printf("Result: %d/%d\n", result_num / gcd, result_denom / gcd);
 
     return 0;
 }

@@ -31,6 +31,6 @@ int main(void) {
         }
     }
 
-    printf("Value of expression: %f\n", total);
+    printf("Value of expression: %g\n", total);
     return 0;
 }

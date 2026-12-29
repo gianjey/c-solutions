@@ -149,12 +149,11 @@ void analyze_hand(void) {
     }
 
     /* check for 4-of-a-ind, 3-of-a-kind and pairs */
-    for (i = 0; i < NUM_CARDS; i++) {
+    /* the hand is sorted, so equal ranks are adjacent */
+    for (i = 0; i < NUM_CARDS; i = j) {
         matches = 0;
-        for (j = i + 1; j < NUM_CARDS; j++) {
-            if (hand[j][0] == hand[i][0])
-                matches++;
-        }
+        for (j = i + 1; j < NUM_CARDS && hand[j][0] == hand[i][0]; j++)
+            matches++;
 
         if (matches == 1) pairs++;
         if (matches == 2) three = true;

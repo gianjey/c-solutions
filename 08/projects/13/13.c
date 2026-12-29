@@ -2,7 +2,7 @@
 
 int main(void) {
 
-    int i;
+    int i, length;
     char c, initial, last[20] = {0};
 
     printf("Enter a first and last name: ");
@@ -12,11 +12,14 @@ int main(void) {
     initial = c;
     while ((getchar() != ' '))
         ;
-    for (i = 0; (c = getchar()) != '\n'; i++)
+    while ((c = getchar()) == ' ')
+        ;
+    for (i = 0; c != ' ' && c != '\n' && i < 20; c = getchar(), i++)
         last[i] = c;
+    length = i;
 
     printf("You entered the name: ");
-    for (i = 0; last[i] != '\0'; i++)
+    for (i = 0; i < length; i++)
         putchar(last[i]);
     printf(", %c.\n", initial);
 

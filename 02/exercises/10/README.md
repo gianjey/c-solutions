@@ -25,6 +25,8 @@ int main(void)
     return 0;
 }
 ```
-The only spaces which are necessary are the linebreak in the `#include`
-directive and its space between `#include` and `<stdio.h>` as well as the space
-between `return` and `0`.
+The only spaces which are necessary are the linebreak that ends the `#include`
+directive, the space between `int` and `main`, the space between `int` and
+`height`, and the space between `return` and `0`. The space between `#include`
+and `<stdio.h>` is not required. (The spaces inside the string literals are not
+needed to compile the program, but removing them would change its output.)

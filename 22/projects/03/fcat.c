@@ -5,7 +5,7 @@ int main(int argc, char *argv[])
 {
     FILE *fp;
     int i;
-    char c;
+    int c;
 
     if (argc < 2)
     {

@@ -43,11 +43,11 @@ void printf(char *s, ...)
                     putchar(digit + '0');
                     i -= digit * power;
                     power /= 10;
-                } while (i > 0);
+                } while (power > 0);
             }
             percent = false;
         }
-        if (*s == '%')
+        else if (*s == '%')
             percent = true;
         else
             putchar(*s);

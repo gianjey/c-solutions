@@ -1,4 +1,4 @@
-### Project 23.06
+### Exercise 23.06
 
 In each of the following cases, indicate which function would be the best to
 use: `memcpy`, `memmove`, `strcpy` or `strncpy`. Assume that the indicated

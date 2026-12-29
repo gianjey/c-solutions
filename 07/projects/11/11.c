@@ -11,7 +11,9 @@ int main(void) {
     initial = c;
     while ((c = getchar()) != ' ')
         ;
-    while ((c = getchar()) != '\n')
+    while ((c = getchar()) == ' ')
+        ;
+    for (; c != ' ' && c != '\n'; c = getchar())
         putchar(c);
     printf(", %c.\n", initial);
 

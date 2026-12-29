@@ -16,10 +16,10 @@ those in `n` but in reverse order.
 unsigned int reverse_bits(unsigned int n)
 {
     int i;
-    for (i - 0; i < INT_BITS / 2; i++)
+    for (i = 0; i <= INT_BITS / 2; i++)
     {
         if (((n >> INT_BITS - i) & 1) != ((n >> i) &  1))
-            n ^= (1 << INT_BITS - i) | (1 << i);
+            n ^= (1u << INT_BITS - i) | (1u << i);
     }
     return n;
 }

@@ -20,5 +20,5 @@ returns a pointer to a function with a `double` argument, returning type `int`.
 #### (b)
 
 ```c
-int n = *f(g, &ch)(3.14)
+int n = (*f(g, &ch))(3.14);
 ```

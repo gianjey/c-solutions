@@ -8,10 +8,10 @@ int main(void) {
 
     printf("This program prints a table of squares.\n");
     printf("Enter number of entries in table: ");
-    scanf("%d", &n);
+    scanf("%hd", &n);
 
     for (i = 1; i <= n; i++)
-        printf("%20d%20d\n", i, i * i);
+        printf("%20hd%20hd\n", i, (short) (i * i));
 
 
     return 0;

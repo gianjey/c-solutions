@@ -10,7 +10,11 @@ int main(void) {
     printf("Enter parentheses and/or braces: ");
     
     while ((c = getchar()) != '\n') {
-        if (c == '}' && pop(s) != '{') {
+        if ((c == '}' || c == ')') && is_empty(s)) {
+            printf("Parentheses/braces are not nested properly\n");
+            return 0;
+        }
+        else if (c == '}' && pop(s) != '{') {
             printf("Parentheses/braces are not nested properly\n");
             return 0;
         }

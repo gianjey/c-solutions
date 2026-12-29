@@ -20,12 +20,14 @@ int sum_array(const int a[], int n)
 ```c
 int sum_array(const int a[], int n) {
 
-    int *p, sum;
+    const int *p;
+    int sum;
 
     sum = 0;
     for (p = &a[0]; p < &a[n]; p++) { /* variations like (p=a; p<a+n; p++) */
                                       /* are also possible.                */
         sum += *p;
     }
-    returm sum;
+    return sum;
 }
+```

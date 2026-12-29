@@ -11,7 +11,7 @@ int main(void)
     scanf("%lf", &imag);
 
     r = sqrt(real * real + imag * imag);
-    theta = atan(real / imag);
+    theta = atan2(imag, real);
 
     printf("r = %g\ntheta = %g rads\n", r, theta);
     return 0;

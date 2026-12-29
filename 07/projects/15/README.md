@@ -23,7 +23,7 @@ factorial, not necessarily the exact value.
 See `15.c`.
 
 (a) 7  
-(b) 13  
+(b) 12  
 (c) 20  
 (d) 20  
 (e) 34  

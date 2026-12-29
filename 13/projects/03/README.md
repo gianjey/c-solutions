@@ -5,7 +5,7 @@ the cards it deals:
 
 ```
 Enter number of cards in hand: 5
-You hand:
+Your hand:
 Seven of clubs
 Two of spades
 Five of diamonds

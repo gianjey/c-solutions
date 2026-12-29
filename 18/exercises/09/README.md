@@ -18,8 +18,9 @@ fx_ptr_array_t x;
 
 ```c
 typedef int arr_t[5];
-typedef arr_t fx_t(int);
-fx_t *x;
+typedef arr_t *arr_ptr_t;
+typedef arr_ptr_t fx_t(int);
+fx_t x;
 ```
 
 #### (c)
@@ -34,7 +35,7 @@ inner_fx_t x;
 
 ```c
 typedef void outer_fx_t(int);
-typedef void *arg_fx_t(int);
+typedef void (*arg_fx_t)(int);
 typedef outer_fx_t *inner_fx_t(int, arg_fx_t);
-outer_fx_t x;
+inner_fx_t x;
 ```

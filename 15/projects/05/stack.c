@@ -5,7 +5,7 @@
 
 #define STACK_SIZE 100
 
-char contents[STACK_SIZE] = {0};
+int contents[STACK_SIZE] = {0};
 int top = 0;
 
 void stack_overflow(void) {
@@ -29,7 +29,7 @@ bool is_full(void) {
     return top == STACK_SIZE;
 }
 
-void push(char i) {
+void push(int i) {
 
     if (is_full())
         stack_overflow();
@@ -37,7 +37,7 @@ void push(char i) {
         contents[top++] = i;
 }
 
-char pop(void) {
+int pop(void) {
 
     if (is_empty()) {
         stack_underflow();

@@ -8,7 +8,7 @@ Write a function that, when passed a year, returns a `time_t` value representing
 ```c
 time_t get_midnight(int year)
 {
-    time_t t;
+    struct tm t;
     if (year < 1900)
         return 0; /* not valid input */
     t.tm_year = year - 1900;
@@ -17,7 +17,8 @@ time_t get_midnight(int year)
     t.tm_hour = 0;
     t.tm_min = 0;
     t.tm_sec = 0;
+    t.tm_isdst = -1;
 
-    return t;
+    return mktime(&t);
 }
 ```

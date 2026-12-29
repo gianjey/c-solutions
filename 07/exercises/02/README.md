@@ -6,7 +6,7 @@ constant as either integer or floating-point.
 (b) `32.1E+5`  
 (c) `0790`  
 (d) `100_000`  
-(e) `3.987e-2`
+(e) `3.978e-2`
 
 ### Solution
 

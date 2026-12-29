@@ -63,7 +63,7 @@ int main(void)
     i = (x,y) x-y(j, k);     /* Syntax error */
     i = ((((j)*(j)))*(((j)*(j))));
     i = (((j)*(j))*(j));
-    i = jk;                  /* Syntax error */
+    i = jk;                  /* Undeclared identifier */
     puts("i" "j");
 
 

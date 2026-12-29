@@ -7,24 +7,31 @@ int main(void) {
     char name[81];
 
     printf("Enter a first and last name: ");
-    fgets(name, sizeof(name), stdin);
+    fgets(name, sizeof(name) - 2, stdin); /* reversed name can be longer */
     reverse_name(name);
+    printf("%s\n", name);
 
     return 0;
 }
 
 void reverse_name(char *name) {
 
-    char *p = name, initial;
+    char *p = name, *q = name, initial;
 
     while (*p == ' ')
         p++;
-    initial = *p++;
+    initial = *p;
 
-    while (*p && *p++ != ' ')
-        ;
+    while (*p && *p != ' ')
+        p++;
+    while (*p == ' ')
+        p++;
 
-    while (*p && *p != '\n')
-        putchar(*p++);
-    printf(", %c.\n", initial);
+    while (*p && *p != ' ' && *p != '\n')
+        *q++ = *p++;
+    *q++ = ',';
+    *q++ = ' ';
+    *q++ = initial;
+    *q++ = '.';
+    *q = '\0';
 }

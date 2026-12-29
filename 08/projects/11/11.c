@@ -2,15 +2,16 @@
 
 int main(void) {
 
-    char phone[15] = {0};
-    int i = 0;
+    char c, phone[15] = {0};
+    int i = 0, length;
 
     printf("Enter phone number: ");
-    while ((phone[i++] = getchar()) != '\n')
-        ;
+    while (i < 15 && (c = getchar()) != '\n')
+        phone[i++] = c;
+    length = i;
     printf("In numeric form: ");
 
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < length; i++) {
         switch (phone[i]) {
             case 'A': case 'B': case 'C':
                 putchar('2');

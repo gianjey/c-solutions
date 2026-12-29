@@ -2,14 +2,15 @@
 
 We saw that writing `#include <`*file*`>` instead of `#include "`*file*`"` may
 not work if *file* is one that we've written. Would there by any problem with
-writing `#inlude "`*file*`"` instead of `#include <`*file*`>` if *file* is a
+writing `#include "`*file*`"` instead of `#include <`*file*`>` if *file* is a
 system header?
 
 ### Solution
 
-Yes.
+No, in general.
 
-The system normally looks in a predetermined location for system header files,
-and including a file with the same name as a system header file would only look
-in the local scope and potentially redefine a system header file as a local
-header file.
+With `#include "`*file*`"` the compiler searches the current directory first and
+then the directories in which system headers reside, so the system header is
+still found. The only risk is that a file with the same name as the system
+header exists in the current directory, in which case it would be included
+instead of the system header.

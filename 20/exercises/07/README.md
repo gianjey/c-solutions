@@ -18,11 +18,17 @@ should "rotate" bits to the right instead of the left.
 ```c
 unsigned int rotate_left(unsigned int i, int n)
 {
+    n %= sizeof(int) * 8;
+    if (n == 0)   /* shifting by the full width is undefined */
+        return i;
     return (i << n) | (i >> (sizeof(int) * 8) - n);
 }
 
 unsigned int rotate_right(unsigned int i, int n)
 {
+    n %= sizeof(int) * 8;
+    if (n == 0)   /* shifting by the full width is undefined */
+        return i;
     return (i << (sizeof(int) * 8) - n) | (i >> n);
 }
 ```

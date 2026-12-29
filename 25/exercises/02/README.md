@@ -9,7 +9,7 @@ strings, give the value that the `mbcheck` function of Section 25.2 will return
 when passed that string as its argument, assuming that multibyte characters are
 encoded using Shift-JIS in the current locale.
 
-(a) `"\x05\x87\x80\x36\x3d\xaa"`  
+(a) `"\x05\x87\x80\x36\xed\xaa"`  
 (b) `"\x20\xe4\x50\x88\x3f"`  
 (c) `"\xde\xad\xbe\xef"`  
 (d) `"\x8a\x60\x92\x74\x41"`
@@ -19,4 +19,4 @@ encoded using Shift-JIS in the current locale.
 (a) `0`  
 (b) `-1`  
 (c) `-1`  
-(d) `-1` (two errors: `\x8a` and `\x92`)
+(d) `0` (`\x8a\x60` and `\x92\x74` are valid two-byte characters)

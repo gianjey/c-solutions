@@ -10,6 +10,17 @@ reserved for use as external names.
 All of the following information has been taken directly from the ISO/IEC
 9899:1999 standard (C99 standard).
 
+The section states that all external names it describes are reserved no matter
+what headers are included by the program. So the identifiers fall into two
+groups:
+
+- **Reserved for use as external names, whatever headers are included**: the
+  function names, i.e. the names listed under `complex.h`, `ctype.h`,
+  `stdlib.h`, `string.h`, `wchar.h` and `wctype.h`.
+- **Reserved only when the specific header is included**: the macro and typedef
+  names, i.e. the names listed under `errno.h`, `inttypes.h`, `locale.h`,
+  `signal.h` and `stdint.h`.
+
 #### complex.h
 
 ```
@@ -49,12 +60,13 @@ Names beginning with `SIG` or `SIG_` followed by an uppercase letter.
 
 #### stdbool.h
 
-`bool`, `true` and `false`.
+No new identifiers are reserved; the standard only notes that the ability to
+undefine and redefine the macros `bool`, `true` and `false` is obsolescent.
 
 #### stdint.h
 
 Names beginning with `int` or `uint` and ending with `_t`, as well as names
-beginning with `INT` or `UNIT` and ending in `_MAX`, `_MIN` or `_C`.
+beginning with `INT` or `UINT` and ending in `_MAX`, `_MIN` or `_C`.
 
 #### stdio.h
 
@@ -65,7 +77,7 @@ to the call is obsolescent.
 
 #### stdlib.h
 
-Names beginning with `str` and an uppercase letter.
+Names beginning with `str` and a lowercase letter.
 
 #### string.h
 

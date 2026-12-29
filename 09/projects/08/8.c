@@ -16,11 +16,14 @@ int main(void) {
 
     while(1) {
 
-        if (play_game())
+        if (play_game()) {
+            printf("You win!\n\n");
             wins++;
-        else
+        } else {
+            printf("You lose!\n\n");
             losses++;
-        
+        }
+
         printf("Play again? ");
         scanf(" %c", &c);
         if (c != 'y' && c != 'Y')
@@ -40,24 +43,21 @@ bool play_game(void) {
 
     printf("You rolled: %d\n", dice);
 
-    if (dice == 7 || dice == 11) {
-        printf("You win!\n\n");
+    if (dice == 7 || dice == 11)
         return true;
-    }
-    
+    if (dice == 2 || dice == 3 || dice == 12)
+        return false;
+
     printf("Your point is %d\n", point = dice);
 
-    while (dice = roll_dice()) {
+    for (;;) {
+        dice = roll_dice();
         printf("You rolled: %d\n", dice);
 
-        if (dice == point) {
-            printf("You win!\n\n");
+        if (dice == point)
             return true;
-        }
-        if (dice == 7) {
-            printf("You lose!\n\n");
+        if (dice == 7)
             return false;
-        }
     }
 }
 

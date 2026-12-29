@@ -27,9 +27,13 @@ int main(void) {
     desired_time = hour * 60 + minute;
     find_closest_flight(desired_time, &departure_time, &arrival_time);
 
-    printf("Closest departure time is %.2d:%.2d, arriving at %.2d:%.2d\n",
-           departure_time / 60, departure_time % 60,
-           arrival_time / 60, arrival_time % 60);
+    printf("Closest departure time is %d:%.2d %s, arriving at %d:%.2d %s\n",
+           departure_time / 60 % 12 == 0 ? 12 : departure_time / 60 % 12,
+           departure_time % 60,
+           departure_time / 60 < 12 ? "a.m." : "p.m.",
+           arrival_time / 60 % 12 == 0 ? 12 : arrival_time / 60 % 12,
+           arrival_time % 60,
+           arrival_time / 60 < 12 ? "a.m." : "p.m.");
 
     return 0;
 }

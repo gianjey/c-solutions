@@ -5,8 +5,8 @@
 int main(void) {
 
     char c, *p, *q,
-         terminating_char,
-         words[MAX_VALUE] = {0};
+         terminating_char = '\0',
+         words[MAX_VALUE + 1] = {0};
 
     printf("Enter a sentence: ");
     for (p = words; (c = getchar()) != '\n' && p < words + MAX_VALUE; p++) {
@@ -18,17 +18,19 @@ int main(void) {
     }
 
     printf("Reversal of sentence: ");
-    while (p >= words) {
+    while (p > words) {
         while (*--p != ' ' && p != words)
             ;
-        q = p == words ? words : p + 1;
+        q = *p == ' ' ? p + 1 : words;
         while (*q != ' ' && *q != '\0')
             putchar(*q++);
-        if (p >= words)
+        if (p > words)
             putchar(' ');
     }
 
-    printf("\b%c\n", terminating_char);
+    if (terminating_char != '\0')
+        putchar(terminating_char);
+    printf("\n");
 
     return 0;
 }

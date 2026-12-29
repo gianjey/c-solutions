@@ -31,14 +31,15 @@ necessity of having two variables to insert the new node:
 ```c
 struct node *insert_into_ordered_list(struct node *list, struct node *new_node)
 {
-    struct node **pp = &list;
-    while (list != NULL) {
-        if (list->value >= new_node->value)
+    struct node **pp = &list, *cur = list;
+    while (cur != NULL) {
+        if (cur->value >= new_node->value)
             break;
-        pp = &list->next;
-        list = list->next;
+        pp = &cur->next;
+        cur = cur->next;
     }
     *pp = new_node;
-    new_node = list;
+    new_node->next = cur;
+    return list;
 }
 ```

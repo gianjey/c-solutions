@@ -84,15 +84,14 @@ void write_line(void)
 
 void flush_line(void)
 {
-  int i;
   struct node *entry = line;
   if (line_len > 0) {
-      for (i = 0; entry != NULL; i++, entry = entry->next) {
-          if (i > 0 && entry->next != NULL)
+      for (; entry != NULL; entry = entry->next) {
+          printf("%s", entry->word);
+          if (entry->next != NULL)
               putchar(' ');
-          printf("%s ", entry->word);
       }
+      printf("\n");
   }
-  printf("\n");
   clear_line();
 }

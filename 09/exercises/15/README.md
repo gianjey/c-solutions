@@ -7,7 +7,7 @@ double median(double x, double y, double z)
 {
     if (x <= y)
         if (y <= z) return y;
-        else if (x <= z return z;
+        else if (x <= z) return z;
         else return x;
     if (z <= y) return y;
     if (x <= z) return x;

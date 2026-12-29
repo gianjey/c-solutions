@@ -47,9 +47,11 @@ bool is_full(const Stack s)
 void push(Stack s, Item i)
 {
     if (is_full(s))
-        terminate("Error, stack overflow.");
+        terminate("Expression is too complex");
 
     struct node *new_node = malloc(sizeof(struct node));
+    if (new_node == NULL)
+        terminate("Expression is too complex");
     new_node->value = i;
     new_node->next = s->top;
     s->top = new_node;
@@ -58,7 +60,7 @@ void push(Stack s, Item i)
 Item pop(Stack s)
 {
     if (is_empty(s))
-        terminate("Error, stack underflow.");
+        terminate("Not enough operands in expression");
 
     struct node *temp;
     Item value = s->top->value;

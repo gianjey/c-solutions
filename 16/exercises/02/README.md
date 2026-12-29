@@ -39,9 +39,12 @@ struct {
 c1 = c2;
 ```
 
+This can be done in one statement, since `c1` and `c2` were declared in the same
+declaration and therefore have compatible types.
+
 #### (d)
 
 ```c
 c3.real = c1.real + c2.real;
-c4.imaginary = c1.imaginary + c2.imaginary;
+c3.imaginary = c1.imaginary + c2.imaginary;
 ```

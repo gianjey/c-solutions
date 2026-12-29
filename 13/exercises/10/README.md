@@ -13,5 +13,6 @@ char *duplicate(const char *p)
 ```
 
 ### Solution
-The string `q` points to will not be accessible outside the scope of the
-function.
+`q` is never initialized, so it doesn't point to any memory in which the copy
+can be stored. The call of `strcpy` writes through an uninitialized pointer,
+causing undefined behavior.

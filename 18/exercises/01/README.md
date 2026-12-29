@@ -6,7 +6,7 @@ qualifiers, type specifiers, declarators and initializers.
 (a) `static char **lookup(int level);`  
 (b) `volatile unsigned long io_flags;`  
 (c) `extern char *file_name[MAX_FILES], path[];`  
-(d) `static const char token_but[] = "";`
+(d) `static const char token_buf[] = "";`
 
 ### Solution
 
@@ -14,8 +14,8 @@ qualifiers, type specifiers, declarators and initializers.
 
 Storage class: `static`  
 Type qualifiers: none  
-Type specifiers: `char **`  
-Declarators: `lookup(int level)`  
+Type specifiers: `char`  
+Declarators: `**lookup(int level)`  
 Initializers: none
 
 #### (b)
@@ -30,14 +30,14 @@ Initializers: none
 
 Storage class: `extern`  
 Type qualifiers: none  
-Type specifiers: `char * []`  
-Declarators: `file_name, path`  
+Type specifiers: `char`  
+Declarators: `*file_name[MAX_FILES]`, `path[]`  
 Initializers: none
 
 #### (d)
 
 Storage class: `static`  
 Type qualifiers: `const`  
-Type specifiers: `char []`  
-Declarators: `token_but`  
+Type specifiers: `char`  
+Declarators: `token_buf[]`  
 Initializers: `""`

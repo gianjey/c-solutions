@@ -7,8 +7,8 @@
 int main(void)
 {
     FILE *fpin, *fpout;
-    char c, filename[MAX_LEN], *outfile;
-    int i, n, length;
+    char filename[MAX_LEN], *outfile;
+    int c, i, n, length;
 
     printf("Enter name of file to be encrypted: ");
     scanf("%s", filename);

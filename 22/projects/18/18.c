@@ -20,11 +20,17 @@ int main(int argc, char *argv[])
     if ((fp = fopen(argv[1], "r")) == NULL)
     {
         fprintf(stderr, "Error: file %s cannot be read\n", argv[1]);
+        exit(EXIT_FAILURE);
     }
 
-    while (!feof(fp) && amount < MAX_NUMS)
-        fscanf(fp, " %d", &nums[amount++]);
-    amount--;
+    while (amount < MAX_NUMS && fscanf(fp, " %d", &nums[amount]) == 1)
+        amount++;
+
+    if (amount == 0)
+    {
+        fprintf(stderr, "Error: file %s contains no integers\n", argv[1]);
+        exit(EXIT_FAILURE);
+    }
 
     qsort(nums, amount, sizeof(int), compare);
 

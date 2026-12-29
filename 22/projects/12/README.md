@@ -19,7 +19,7 @@ The output of the program should have the following appearance:
 Item            Unit            Purchase
                 Price           Date
 583             $  13.50        10/24/2005
-3912            $ 599.99        07/27/2008
+3912            $ 599.99        7/27/2008
 ```
 
 Have the program obtain the file name from the command line.

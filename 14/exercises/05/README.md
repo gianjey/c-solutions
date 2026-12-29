@@ -43,7 +43,7 @@ Output: `D`.
 putchar(TOUPPER(s[++i]));
 putchar(('a'<=(s[++i])&&(s[++i])<='z'?(s[++i])-'a'+'A':(s[++i])))
 putchar(('a'<=(s[1])&&(s[++i])<='z'?(s[++i])-'a'+'A':(s[2])));
-putchar('3');
+putchar('2');
 ```
 
-Output: `'3'`.
+Output: `2`.

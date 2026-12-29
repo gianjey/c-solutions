@@ -38,9 +38,9 @@ char *strdup(char *s)
 int stricmp(char *s1, char *s2)
 {
     int ret = 0;
-    while (ret == 0 && *s1 && *s2)
+    while (ret == 0 && (*s1 || *s2))
     {
-        ret += (tolower(s1) - tolower(s2));
+        ret += (tolower(*s1) - tolower(*s2));
         s1++;
         s2++;
     }
@@ -56,7 +56,7 @@ char *strlwr(char *s)
     char *p = s;
     while (*p)
     {
-        p = tolower(p);
+        *p = tolower(*p);
         p++;
     }
     return s;

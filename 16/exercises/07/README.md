@@ -5,8 +5,8 @@ Assume that the `fraction` structure contains two members: `numerator` and
 operations on fractions:
 
 (a) Reduce the fraction `f` to lowest terms. *Hint:* To reduce a fraction to
-lowest terms, first compute the greates common divison (GCD) of the numerator
-and denominator. Then devide both the numerator and denominator by the GCD.  
+lowest terms, first compute the greatest common divisor (GCD) of the numerator
+and denominator. Then divide both the numerator and denominator by the GCD.  
 (b) Add the fractions `f1` and `f2`.  
 (c) Subtract the fraction `f2` from the fraction `f1`.  
 (d) Multiply the fractions `f1` and `f2`.  
@@ -33,7 +33,7 @@ struct fraction reduce_fraction(struct fraction f) {
         n = temp;
     }
     f.numerator /= d;
-    f.denominatro /= d;
+    f.denominator /= d;
     return f;
 }
 ```

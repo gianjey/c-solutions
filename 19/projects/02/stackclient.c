@@ -6,7 +6,8 @@
 int main(void) {
 
     Stack s = create();
-    char c, op1, op2;
+    char c;
+    int op1, op2;
 
     while(true) {
 
@@ -30,6 +31,7 @@ int main(void) {
                               push(s, op1 / op2);
                               break;
                     case '=': printf("Value of expression: %d\n", pop(s));
+                              make_empty(s);
                               break;
                     case ' ': break;
                     default:  exit(EXIT_FAILURE);

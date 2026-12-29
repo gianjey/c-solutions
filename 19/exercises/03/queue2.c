@@ -57,12 +57,12 @@ Item queue_last(void)
 {
     if (!queue_is_empty())
     {
-        return tail->item;
+        return last->item;
     } else
         queue_underflow();
 }
 
-bool queue_is_empty()
+bool queue_is_empty(void)
 {
     return items == 0;
 }

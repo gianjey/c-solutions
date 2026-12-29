@@ -23,6 +23,9 @@ char *vstrcat(const char *first, ...)
     int len = 0;
     va_list ap;
     
+    if (first == NULL)
+        return NULL;
+    len += strlen(first);
     va_start(ap, first);
     while ((p = va_arg(ap, char *)) != ((char *) NULL))
         len += strlen(p);
@@ -35,7 +38,7 @@ char *vstrcat(const char *first, ...)
 
     va_end(ap);
     va_start(ap, first);
-    strcpy(res, va_arg(ap, char *));
+    strcpy(res, first);
 
     while ((p = va_arg(ap, char *)) != ((char *) NULL))
         strcat(res, p);

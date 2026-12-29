@@ -8,7 +8,7 @@ int read_line(char str[], int n);
 
 int main(void) {
 
-    char reminders[MAX_REMIND][MSG_LEN + 3];
+    char reminders[MAX_REMIND][MSG_LEN + 16];
     char day_str[22], msg_str[MSG_LEN + 1];
     int month, day, hour, minute, i, j, num_remind = 0;
 

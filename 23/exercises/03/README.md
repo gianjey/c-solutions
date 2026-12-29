@@ -5,6 +5,7 @@ contraction on arithmetic expressions and, if so, under what circumstances.
 
 ### Solution
 
-With GCC, when the `FP_CONTRACT` does not disallow floating point expression
-contraction, the flags `-ffc-contract=fast`, `-funsafe-math-optimizations` or
-`-ffast-math` must be used.
+With GCC, floating point expression contraction is controlled by the
+`-ffp-contract` option: `-ffp-contract=fast` allows it (when the target has
+fused multiply-add instructions) and `-ffp-contract=off` disallows it. See the
+GCC manual for the default in each language mode.

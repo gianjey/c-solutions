@@ -6,15 +6,16 @@
 int main(void) {
 
     char c, message[MAX_SIZE] = {0};
-    int i = 0;
+    int i = 0, length;
 
     printf("Enter message: ");
     while((c = getchar()) != '\n' && i < MAX_SIZE)
         message[i++] = c;
-    
+    length = i;
+
     printf("In B1FF-speak: ");
 
-    for (i = 0; i < MAX_SIZE; i++) {
+    for (i = 0; i < length; i++) {
         switch (c = toupper(message[i])) {
             case 'A':
                 putchar('4');

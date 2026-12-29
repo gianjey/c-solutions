@@ -14,7 +14,7 @@ b[n-1]`.
 double inner_product(double a[], double b[], int n) {
 
     int i;
-    double result;
+    double result = 0.0;
 
     for (i = 0; i < n; i++)
         result += (a[i] * b[i]);

@@ -3,19 +3,21 @@
 For each of the following macros, give an example that illustrates a problem
 with the macro and show how to fix it.
 
-(a) `#define AVG(x,y) (x-y)/2`  
+(a) `#define AVG(x,y) (x+y)/2`  
 (b) `#define AREA(x,y) (x)*(y)`
 
 ### Solution
 
 #### (a)
 
-`AVG(1+1, 2+2)` will incorrectly follow standard order of operations:
-`(1+1-2+2)/2`, evaluating to 2 rather than predicted -2. Placing parentheses
-around the parameters would fix this problem:
+`12 / AVG(2,4)` will incorrectly follow standard order of operations:
+`12 / (2+4)/2`, evaluating to 1 rather than predicted 4. Also, `AVG(1<<2, 4)`
+expands to `(1<<2+4)/2`, evaluating to 32 rather than predicted 4. Placing
+parentheses around the parameters and around the entire definition would fix
+these problems:
 
 ```c
-#define AVG(x,y) (((x)-(y))/2)
+#define AVG(x,y) (((x)+(y))/2)
 ```
 
 #### (b)

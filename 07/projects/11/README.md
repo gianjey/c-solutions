@@ -4,7 +4,7 @@ displays the last name, a comma, and the first initial, followed by a period:
 
 ```
 Enter a first and last name: Lloyd Fosdick
-Fodsick, L.
+Fosdick, L.
 ```
 
 The user's input may contain extre spaces before the first name, between the

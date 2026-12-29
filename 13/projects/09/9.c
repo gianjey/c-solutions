@@ -11,7 +11,7 @@ int main(void) {
     printf("Enter a sentence: ");
     while ((c = getchar()) != '\n' && p < sentence + 80)
         *p++ = c;
-    p = '\0';
+    *p = '\0';
 
     printf("Your sentence contains %d vowels.\n", compute_vowel_count(sentence));
     return 0;

@@ -16,7 +16,7 @@ doesn't exist, the function should return 0.
 int line_length(const char *filename, int n)
 {
     FILE *fp;
-    char c;
+    int c;
     int len = 0;
 
     if ((fp = fopen(filename, "r")) == NULL)
@@ -24,12 +24,16 @@ int line_length(const char *filename, int n)
     while (n > 1)
     {
         while ((c = fgetc(fp)) != '\n')
-            if (c = EOF)
+            if (c == EOF)
+            {
+                fclose(fp);
                 return 0;
+            }
         n--;
     }
     while ((c = fgetc(fp)) != '\n' && c != EOF)
         len++;
+    fclose(fp);
     return len;
 }
 ```

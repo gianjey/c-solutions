@@ -7,7 +7,7 @@ int main(int argc, char *argv[])
 {
     FILE *fp;
     unsigned long long int count = 0;
-    char c;
+    int c;
     bool in_word = false;
 
     if (argc != 2)
@@ -18,7 +18,7 @@ int main(int argc, char *argv[])
 
     if ((fp = fopen(argv[1], "r")) == NULL)
     {
-        fprintf(stderr, "Error: %s cannot be opened\n");
+        fprintf(stderr, "Error: %s cannot be opened\n", argv[1]);
         exit(EXIT_FAILURE);
     }
 

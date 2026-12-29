@@ -2,7 +2,7 @@
 #include <stdlib.h> /* exit */
 #include <string.h> /* strcmp */
 
-#define NAME_LEN
+#define NAME_LEN 25
 
 struct part {
     int number;

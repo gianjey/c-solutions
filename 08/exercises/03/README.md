@@ -6,5 +6,5 @@ values should be `false`;
 ### Solution
 
 ```c
-int weekend[7] = {1, 0, 0, 0, 0, 0, 1};
+bool weekend[7] = {true, false, false, false, false, false, true};
 ```

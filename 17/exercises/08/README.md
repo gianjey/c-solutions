@@ -11,4 +11,6 @@ not).
 
 ### Solution
 
-See `stack.c`.
+See `stack.c` and `stack.h`. The `stack.h` header of Section 15.2 is changed to
+match: the `is_full` prototype is removed and `push` is declared as
+`bool push(int i);`.

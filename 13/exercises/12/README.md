@@ -18,16 +18,13 @@ by having it use the `strlen` and `strcpy` functions.
 ```c
 void get_extension(const char *file_name, char *extension) {
 
-    while (*file_name) {
-        if (*file_name++ == '.') {
-            strcpy(extension, file_name);
-            return;
-        }
-    }
-    strcpy(extension, "");
+    const char *p = file_name + strlen(file_name);
+
+    while (p > file_name && *p != '.')
+        p--;
+    if (*p == '.')
+        strcpy(extension, p + 1);
+    else
+        strcpy(extension, "");
 }
 ```
-
-NB: Some problems would arise by using this function: for instance, a filename
-with the value `"memo.txt.html"` would incorrectly copy `"txt.html"` to
-`extension`.

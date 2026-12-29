@@ -4,12 +4,12 @@
 
 int main(void)
 {
-    char c, d = '\0';
-    int count;
+    int c, d = '\0';
+    int count = 0;
 
     while ((c = getchar()) != EOF)
     {
-        if (strchr(".?!", d) != NULL && isspace(c))
+        if (d != '\0' && strchr(".?!", d) != NULL && isspace(c))
             count++;
         d = c;
     }

@@ -11,11 +11,20 @@ the first category.
 
 #### (a)
 
-`assert` makes sure that things are running correctly, some things which may be
-implementation defined could be tested, such as if `INT_MAX` is greater than a
-certain value.
+When an assertion fails, `assert` prints a message meant for the programmer (the
+expression, the file name and the line number) and aborts the program, without
+any chance to recover; moreover, all assertions can be disabled by defining
+`NDEBUG`. This is suitable for problems of the first category, which are bugs:
+they are found during testing and then fixed in the code. Problems of the second
+category can occur even if the program is correct, so the tests for them must
+always be performed and the program should respond in a more graceful way than
+by aborting.
 
 #### (b)
+
+Typical examples are: a file that can't be opened, a call of `malloc` that
+returns a null pointer because not enough memory is available, and invalid input
+entered by the user.
 
 Signals are out of scope of the program, and as such, the program has no control
 over when they occur. For example, the user, operating system or another process

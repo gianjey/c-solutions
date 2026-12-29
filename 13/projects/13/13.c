@@ -6,7 +6,7 @@ void encrypt(char *message, int shift);
 
 int main(void) {
 
-    char c, sentence[MAX_VALUE] = {0};
+    char c, sentence[MAX_VALUE + 1] = {0};
 
     int i, n;
 
@@ -17,7 +17,7 @@ int main(void) {
     printf("Enter shift amount (1-25): ");
     scanf("%d", &n);
     encrypt(sentence, n);
-    printf("%s\n", sentence);
+    printf("Encrypted message: %s\n", sentence);
 
     return 0;
 }

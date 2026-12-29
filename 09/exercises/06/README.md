@@ -10,7 +10,7 @@ the number of digits in `n`, have the function return 0.
 int digit(int n, int k) {
 
     while (k-- > 1) {
-        if (n /= 10 <= 0)
+        if ((n /= 10) <= 0)
             return 0;
     }
     return n % 10;

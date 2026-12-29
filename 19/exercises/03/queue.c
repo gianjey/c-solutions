@@ -7,58 +7,54 @@
 static void queue_overflow(void);
 static void queue_underflow(void);
 
-struct queue_t {
-    Item contents[QUEUE_SIZE];
-    int empty_index;
-    int removal_index;
-    int items;
-};
+static Item contents[QUEUE_SIZE];
+static int empty_index = 0;
+static int removal_index = 0;
+static int items = 0;
 
-void queue_append(Queue q, Item i)
+void queue_append(Item i)
 {
-    if (items < QUEUE_MAX)
+    if (items < QUEUE_SIZE)
     {
-        q->contents[q->empty_index] = i;
-        empty_index = ((q->empty_index + 1) == QUEUE_SIZE) 
-            ? 0 : q->empty_index + 1;
-        q->items++;
+        contents[empty_index] = i;
+        empty_index = ((empty_index + 1) == QUEUE_SIZE)
+            ? 0 : empty_index + 1;
+        items++;
     } else
-        queue_overflow(q);
+        queue_overflow();
 }
 
-void queue_remove_head(Queue q)
+void queue_remove_head(void)
 {
-    if (!queue_is_empty(q))
+    if (!queue_is_empty())
     {
-        q->removal_undex++;
-        q->items--;
-    } else 
-        queue_underflow(q);
+        removal_index = ((removal_index + 1) == QUEUE_SIZE)
+            ? 0 : removal_index + 1;
+        items--;
+    } else
+        queue_underflow();
 }
 
-Item queue_head(Queue q)
+Item queue_head(void)
 {
-    if (!queue_is_empty(q))
-        return q->contents[q->removal_index];
+    if (queue_is_empty())
+        queue_underflow();
+    return contents[removal_index];
+}
+
+Item queue_last(void)
+{
+    if (queue_is_empty())
+        queue_underflow();
+    if (empty_index == 0)
+        return contents[QUEUE_SIZE-1];
     else
-        queue_underflow(q);
+        return contents[empty_index-1];
 }
 
-Item queue_last(Queue q)
+bool queue_is_empty(void)
 {
-    if (!queue_is_empty(q))
-    {
-        if (q->empty_index == 0)
-            return q->contents[QUEUE_SIZE-1];
-        else
-            return q->contents[q->empty_index-1];
-    } else
-        queue_underflow(q);
-}
-
-bool queue_is_empty(Queue q)
-{
-    return q->items == 0;
+    return items == 0;
 }
 
 static void queue_underflow(void)

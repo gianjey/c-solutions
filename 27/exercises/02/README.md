@@ -8,3 +8,10 @@ and/or `U` characters (See Section 7.1 for a discussion of how to use the `L`
 and `U` suffixes with integer constants).
 
 ### Solution
+
+```c
+#define INT32_C(n)  n
+#define UINT32_C(n) n##U
+#define INT64_C(n)  n##LL
+#define UINT64_C(n) n##ULL
+```

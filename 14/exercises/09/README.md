@@ -19,7 +19,8 @@ Write the following parameterized macros.
 #### (b)
 
 ```c
-#define MEDIAN(x,y,z) (((x)>=(y)&&(x)<=(z))?(x):((y)>=(x)&&(y)<=(z))?(y):(z))
+#define MEDIAN(x,y,z) ((x)<(y)?((y)<(z)?(y):((x)<(z)?(z):(x))) \
+                              :((x)<(z)?(x):((y)<(z)?(z):(y))))
 ```
 
 #### (c)

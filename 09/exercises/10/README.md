@@ -14,10 +14,10 @@ array.)
 ```c
 int max_in_array (int a[], int n) {
 
-    int i = 1, max = a[0];
-    while (i++ < n) {
-        if (n[i] > max)
-            max = n[i];
+    int i, max = a[0];
+    for (i = 1; i < n; i++) {
+        if (a[i] > max)
+            max = a[i];
     }
     return max;
 }
@@ -26,11 +26,12 @@ int max_in_array (int a[], int n) {
 #### (b).
 
 ```c
-int average (int a[], int n) {
+double average (int a[], int n) {
 
-    int i = 0, average = 0;
+    int i;
+    double average = 0.0;
 
-    while (i++ < n)
+    for (i = 0; i < n; i++)
         average += a[i];
     average /= n;
     return average;
@@ -42,12 +43,13 @@ int average (int a[], int n) {
 ```c
 int positives (int a[], int n) {
 
-    int total, i = 0;
+    int total = 0, i;
 
-    while (i++ < n) {
-        if (a[n] > 0)
+    for (i = 0; i < n; i++) {
+        if (a[i] > 0)
             total++;
     }
 
     return total;
+}
 ```

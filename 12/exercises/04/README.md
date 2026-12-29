@@ -16,6 +16,6 @@ bool is_empty(void) {
 
 bool is_full(void) {
 
-    return top_ptr = &contents[STACK_SIZE];
+    return top_ptr == &contents[STACK_SIZE];
 }
 ```

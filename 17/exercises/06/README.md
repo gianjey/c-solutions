@@ -6,17 +6,16 @@ instead of two (`cur` and `prev`).
 ### Solution
 
 ```c
-struct node *delete_from_list(struct node **list, int n) {
-    struct node *item = *list;
-    while (item) {
-        if (item->value == n) {
-            *list = item->next;
-            free(item);
-            break;
-        }
-        list = &item->next;
-        item = item->next;
+struct node *delete_from_list(struct node *list, int n) {
+    struct node *cur;
+    if (list == NULL)
+        return NULL;
+    if (list->value == n) {
+        cur = list->next;
+        free(list);
+        return cur;
     }
-    return *list;
+    list->next = delete_from_list(list->next, n);
+    return list;
 }
 ```

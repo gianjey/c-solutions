@@ -9,7 +9,7 @@ struct {
         int c;
     } d;
     int e[5];
-} f *p = &f;
+} f, *p = &f;
 ```
 
 Which of the following statements are legal?
@@ -21,6 +21,6 @@ Which of the following statements are legal?
 
 ### Solution
 
-(b) and (c) are legal. (a) is not legal because it must mention `d`: `p->d.a = '
+(b) and (c) are legal. (a) is not legal because it must mention `d`: `p->d.b = '
 ';`. (d) is not legal because it uses `->` while it should use `.`: `p->d.c =
 20;`.

@@ -6,5 +6,5 @@ True or false: If `x` is a structure and `a` is a member of that structure, then
 ### Solution
 
 True. When expanded, the right arrow operator (`->`), expands to the dereference
-operator and the dot operator (`*` and `.`); so, `(&x)->a` expands to `*(&x).a`.
+operator and the dot operator (`*` and `.`); so, `(&x)->a` expands to `(*(&x)).a`.
 The dereference and address-of operators cancel to produce `x.a`.

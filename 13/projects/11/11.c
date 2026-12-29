@@ -18,7 +18,12 @@ int main(void) {
 double compute_average_word_length(const char *sentence) {
 
     int words = 0, length = 0;
-    
+
+    while (*sentence && isspace(*sentence))
+        sentence++;
+    if (!*sentence)
+        return 0.0;
+
     while (*sentence) {
         while (*sentence && !isspace(*sentence)) {
             sentence++;

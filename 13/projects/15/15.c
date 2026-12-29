@@ -6,14 +6,14 @@
 #define STACK_SIZE 100
 
 /* external variables */
-char contents[STACK_SIZE] = {0};
+int contents[STACK_SIZE] = {0};
 int top = 0;
 
 void make_empty(void);
 bool is_empty(void);
 bool is_full(void);
-void push(char i);
-char pop(void);
+void push(int i);
+int pop(void);
 void stack_overflow(void);
 void stack_underflow(void);
 int evaluate_RPN_expression(const char *expression);
@@ -26,10 +26,11 @@ int main(void) {
 
         p = expr;
         printf("Enter an RPN expression: ");
-        while ((c = getchar()) != '\n' && p < expr + STACK_SIZE)
+        while ((c = getchar()) != '\n' && p < expr + STACK_SIZE - 1)
             *p++ = c;
-        
-        printf("Result of expression: %d\n", evaluate_RPN_expression(expr));
+        *p = '\0';
+
+        printf("Value of expression: %d\n", evaluate_RPN_expression(expr));
         p = expr;
         while (*p)
             *p++ = '\0';
@@ -39,7 +40,9 @@ int main(void) {
 }
 
 int evaluate_RPN_expression(const char *expression) {
-    char op1, op2;
+    int op1, op2;
+
+    make_empty();
     while (*expression) {
         if (isdigit(*expression))
             push(*expression - '0');
@@ -79,7 +82,7 @@ bool is_full(void) {
     return top == STACK_SIZE;
 }
 
-void push(char i) {
+void push(int i) {
 
     if (is_full())
         stack_overflow();
@@ -87,7 +90,7 @@ void push(char i) {
         contents[top++] = i;
 }
 
-char pop(void) {
+int pop(void) {
 
     if (is_empty())
         stack_underflow();

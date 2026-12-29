@@ -27,7 +27,7 @@ Encrypted message: Go ahead, make my day.
 You may assume that the message does not exceed 80 characters. Characters other
 than letters should be left unchanged. Lower-case letters remain lower-case when
 encrypted, and upper-case letters remain upper-case. *Hint*: To handle the
-wrap-around problem, use the expression `((ch - 'A') + n % 26 + 'A'` to
+wrap-around problem, use the expression `((ch - 'A') + n) % 26 + 'A'` to
 calculate the encrypted version of an upper-case letter, where `ch` stores the
 letter and `n` stores the shift amount. (You'll need a similar expression for
 lower-case letters.)

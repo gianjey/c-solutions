@@ -42,7 +42,7 @@ void queue_destroy(Queue q)
 
 void queue_append(Queue q, Item i)
 {
-    if (q->items <= q->max_size)
+    if (q->items < q->max_size)
     {
         q->contents[q->empty_index] = i;
         q->empty_index = ((q->empty_index + 1) == q->max_size) 
@@ -56,7 +56,8 @@ void queue_remove_head(Queue q)
 {
     if (!queue_is_empty(q))
     {
-        q->removal_index++;
+        q->removal_index = ((q->removal_index + 1) == q->max_size)
+            ? 0 : q->removal_index + 1;
         q->items--;
     } else 
         queue_underflow();

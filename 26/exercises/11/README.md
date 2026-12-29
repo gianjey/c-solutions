@@ -7,15 +7,16 @@ particular key? *Hint:* The answer appears in the C standard.
 
 ### Solution
 
-For a standard binary search algorithm to function correctly with a given key,
-the array only needs to have the elements used for comparisons in their proper
-positions. For example, the following partially sorted array will work when the
-binary search is told to look for the key `3`:
+According to the C standard, the array must be partitioned with respect to the
+key: it must consist of all the elements that compare less than the key, all
+the elements that compare equal to it and all the elements that compare greater
+than it, in that order. For example, the following partially sorted array will
+work when the binary search is told to look for the key `3`:
 
 ```
 1 2 3 4 5 9 8 7 6 10
 ```
 
-The search works because the first and last keys are compared, the middle key is
-computed, and all of the keys in the first half of the array are used for
-comparisons to find `3`.
+The search works because the elements less than `3` (`1 2`) come first, followed
+by `3` itself and then by all the elements greater than `3`, even though the
+latter aren't sorted.

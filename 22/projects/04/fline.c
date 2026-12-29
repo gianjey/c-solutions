@@ -4,7 +4,7 @@
 int main(int argc, char *argv[])
 {
     FILE *fp;
-    char c;
+    int c;
     unsigned long long int count = 0;
 
     if (argc != 2)

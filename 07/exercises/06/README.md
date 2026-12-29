@@ -12,5 +12,5 @@ store the item.
 
 (a) Max. 31: `char`  
 (b) Max. 366: `short`  
-(c) Max. 1500: `short`  
-(d) Max. 86760: `long`
+(c) Max. 1440: `short`  
+(d) Max. 86400: `long`

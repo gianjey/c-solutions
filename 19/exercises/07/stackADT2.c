@@ -19,15 +19,23 @@ struct stack_type {
   int size;
 };
 
-static void resize_contents(Stack s)
-{
-    s->contents = realloc(s->contents, (s-<size *= 2) * sizeof(Item));
-}
-
 static void terminate(const char *message)
 {
   printf("%s\n", message);
   exit(EXIT_FAILURE);
+}
+
+static void resize_contents(Stack s)
+{
+    int i;
+    Item *new_contents = malloc(s->size * 2 * sizeof(Item));
+    if (new_contents == NULL)
+        terminate("Error in push: stack is full.");
+    for (i = 0; i < s->top; i++)
+        new_contents[i] = s->contents[i];
+    free(s->contents);
+    s->contents = new_contents;
+    s->size *= 2;
 }
 
 Stack create(int size)

@@ -10,16 +10,66 @@ character in the string.
 
 ### Solution
 
+#### (a)
+
 ```c
 int read_line(char str[], int n) {
     int ch, i = 0;
 
-    while (isspace(getchar()))                                /* (a) */
-        ; 
-    while (i < n && (ch = getchar()) != '\n' && !isspace(ch)) /* (b) & (d) */
-        str[i++] = ch;
-    if (ch == '\n' && i < n - 1)                              /* (c) */
-        str[i++] = '\n';
+    while (isspace(ch = getchar()))
+        ;
+    while (ch != '\n' && ch != EOF) {
+        if (i < n)
+            str[i++] = ch;
+        ch = getchar();
+    }
+    str[i] = '\0';
+    return i;
+}
+```
+
+#### (b)
+
+```c
+int read_line(char str[], int n) {
+    int ch, i = 0;
+
+    while (!isspace(ch = getchar()) && ch != EOF)
+        if (i < n)
+            str[i++] = ch;
+    str[i] = '\0';
+    return i;
+}
+```
+
+#### (c)
+
+```c
+int read_line(char str[], int n) {
+    int ch, i = 0;
+
+    do {
+        ch = getchar();
+        if (i < n)
+            str[i++] = ch;
+    } while (ch != '\n');
+    str[i] = '\0';
+    return i;
+}
+```
+
+#### (d)
+
+```c
+int read_line(char str[], int n) {
+    int ch, i;
+
+    for (i = 0; i < n; i++) {
+        ch = getchar();
+        if (ch == '\n')
+            break;
+        str[i] = ch;
+    }
     str[i] = '\0';
     return i;
 }

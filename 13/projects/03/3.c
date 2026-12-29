@@ -13,7 +13,7 @@ int main(void) {
     const char *rank_code[] = {"Two", "Three", "Four", "Five", "Six", "Seven",
                                "Eight", "Nine", "Ten", 
                                "Jack", "Queen", "King", "Ace"};
-    const char *suit_code[] = {"Clubs", "Diamonds", "Hearts", "Spades"};
+    const char *suit_code[] = {"clubs", "diamonds", "hearts", "spades"};
 
     srand((unsigned) time(NULL));
 

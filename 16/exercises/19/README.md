@@ -12,7 +12,7 @@ Declare a structure with the following members whose tag is `pinball_machine`:
 
 ```c
 struct pinball_machine {
-    char[40] name;
+    char name[41];
     int year;
     enum { EM, SS } type;
     int players;

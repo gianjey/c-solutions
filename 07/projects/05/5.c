@@ -4,7 +4,7 @@
 int main(void) {
 
     char c;
-    int sum;
+    int sum = 0;
 
     printf("Enter a word: ");
 

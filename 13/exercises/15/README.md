@@ -21,10 +21,13 @@ int f(char *s, char *t)
 
 ### Solution
 #### (a)
-`f("abcd", "babc")` returns `0`.
+`f("abcd", "babc")` returns `3`.
 
 #### (b)
-`f("abcd", "bcd")` returns `1`.
+`f("abcd", "bcd")` returns `0`.
 
 #### (c)
-`f` returns the first character in `s` which has a matching character in `t`.
+`f` returns the index of the first character in `s` which has no matching
+character in `t` (the length of the initial part of `s` that consists only of
+characters found in `t`). If every character in `s` appears in `t`, it returns
+the length of `s`.

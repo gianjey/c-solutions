@@ -18,11 +18,18 @@ function to convert characters to upper-case before comparing them.
 ```c
 bool test_extension(const char *file_name, const char *extension) {
 
-    while (*file_name++ != '.')
-        ;
-    while (*file_name && *extension)
-        if (toupper(*file_name++) != toupper(*extension++))
+    const char *p = file_name;
+
+    while (*p)
+        p++;
+    while (p > file_name && *p != '.')
+        p--;
+    if (*p != '.')
+        return false;
+    p++;
+    while (*p && *extension)
+        if (toupper(*p++) != toupper(*extension++))
             return false;
-    return true;
+    return *p == '\0' && *extension == '\0';
 }
 ```

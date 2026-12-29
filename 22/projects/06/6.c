@@ -27,7 +27,7 @@ int main(int argc, char *argv[])
 
     while ((bytes_read = fread(b, sizeof(unsigned char), 10, fp)) > 0)
     {
-        printf("%6d  ", offset);
+        printf("%6llu  ", offset);
 
         for (i = 0; i < 10; i++)
         {

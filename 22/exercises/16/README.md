@@ -17,6 +17,6 @@ and stores it in a string variable named `sales_rank`.
 ### Solution
 
 ```c
-sscanf(str, str[0] == '#' ? "%*[#]%[0123456789,]" : "%*[^#]*[#]%[0123456789,]",
+sscanf(str, str[0] == '#' ? "%*[#]%[0123456789,]" : "%*[^#]%*[#]%[0123456789,]",
        sales_rank);
 ```

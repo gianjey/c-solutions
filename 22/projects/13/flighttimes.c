@@ -5,14 +5,12 @@
 #define MAX_TIMES 100
 #define MAX_LEN 255
 
-int compare(const void *a, const void *b);
-
 int main(void)
 {
     FILE *fp;
     char line[MAX_LEN];
     int i, hour, min, flights, user_time, dep_hr, dep_min, arr_hr, arr_min,
-        departures[MAX_TIMES], arrivals[MAX_TIMES];
+        closest, departures[MAX_TIMES], arrivals[MAX_TIMES];
 
     if ((fp = fopen("flights.dat", "r")) == NULL)
     {
@@ -36,31 +34,30 @@ int main(void)
     }
     flights = i;
 
-    qsort(departures, flights, sizeof(int), compare);
-    qsort(arrivals, flights, sizeof(int), compare);
+    if (flights == 0)
+    {
+        fprintf(stderr, "Error: flights.dat contains no flights\n");
+        exit(EXIT_FAILURE);
+    }
 
     printf("Enter departure time in 24-hour format (HH:mm): ");
     scanf("%d :%d", &hour, &min);
     user_time = (60 * hour) + min;
  
-    for (i = 0; i < flights; i++)
+    closest = 0;
+    for (i = 1; i < flights; i++)
     {
-        if ((abs(user_time - departures[i])) <=
-            (abs(user_time - departures[i+1])))
+        if ((abs(user_time - departures[i])) <
+            (abs(user_time - departures[closest])))
         {
-            break;
+            closest = i;
         }
     }
 
     printf("Closest departure time: %.2d:%.2d, arriving at %.2d:%.2d\n",
-           departures[i] / 60, departures[i] % 60,
-           arrivals[i] / 60, arrivals[i] % 60);
+           departures[closest] / 60, departures[closest] % 60,
+           arrivals[closest] / 60, arrivals[closest] % 60);
     fclose(fp);
 
     exit(EXIT_SUCCESS);
-}
-
-int compare(const void *a, const void *b)
-{
-    return (*(int *)a - *(int *)b);
 }

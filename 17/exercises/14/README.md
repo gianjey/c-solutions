@@ -15,6 +15,7 @@ void delete_from_list(struct node **list, int n) {
         if (entry->value == n) {
             *list = entry->next;
             free(entry);
+            return;
         }
         list = &entry->next;
         entry = entry->next;

@@ -4,7 +4,7 @@
 #include <stdbool.h>
 
 typedef struct stack_type *Stack;
-typedef char Item;
+typedef int Item;
 
 Stack create();
 void destroy(Stack s);

@@ -15,7 +15,7 @@ should be `NULL` if the array can't be allocated.
 ```c
 int *create_array(int n, int initial_value) {
     int *a, *p;
-    if ((a = (int *) malloc(n * sizeof(int)) == NULL) {
+    if ((a = (int *) malloc(n * sizeof(int))) == NULL) {
         printf("Error: malloc failed\n");
         return NULL;
     }

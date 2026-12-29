@@ -26,7 +26,7 @@ int main(int argc, char *argv[]) {
     while (read_line(line, 255, fp) != 0)
     {
         sscanf(line, "%d,%f,%d/%d/%d", &item, &price, &month, &day, &year);
-        printf("%d\t\t$%8.2f\t%.2d/%.2d/%.4d\n", item, price, month, day, year);
+        printf("%d\t\t$%7.2f\t%d/%d/%d\n", item, price, month, day, year);
     }
 
     exit(EXIT_SUCCESS);

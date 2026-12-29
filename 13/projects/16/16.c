@@ -11,7 +11,7 @@ int main(void) {
 
     printf("Enter a message: ");
 
-    while ((c = getchar()) != '\n' && p < message + MAX_LEN)
+    while ((c = getchar()) != '\n' && p < message + MAX_LEN - 1)
         *p++ = c;
     *p = '\0';
 

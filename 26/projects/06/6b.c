@@ -4,9 +4,12 @@
 int main(void)
 {
     time_t cur = time(NULL);
-    char s[22];
+    struct tm *p;
+    char s[5], t[22];
 
-    strftime(s, sizeof(s), "%a, %d %b %y  %H:%M", localtime(&cur));
-    printf("%s\n", s);
+    p = localtime(&cur);
+    strftime(s, sizeof(s), "%a,", p);
+    strftime(t, sizeof(t), "%b %y  %H:%M", p);
+    printf("%s %d %s\n", s, p->tm_mday, t);
     return 0;
 }

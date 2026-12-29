@@ -9,8 +9,8 @@ the week.
 #### (a)
 
 ```c
-enum weekdays = {MONDAY, TUESDAY, WEDNESDAY, THURSDAY, 
-                 FRIDAY, SATURDAY, SUNDAY};
+enum weekdays {MONDAY, TUESDAY, WEDNESDAY, THURSDAY, 
+               FRIDAY, SATURDAY, SUNDAY};
 ```
 
 #### (b)

@@ -15,7 +15,7 @@ return a null pointer if the memory allocation fails.
 
 ```c
 char *duplicate(char *str) {
-    char *news = (char *) malloc(strlen(s) + 1);
+    char *news = (char *) malloc(strlen(str) + 1);
     if (news == NULL) {
         printf("Error: malloc failed\n");
         return NULL;

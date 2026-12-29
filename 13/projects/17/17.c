@@ -13,10 +13,11 @@ int main(void) {
 
     printf("Enter a message: ");
 
-    while ((c = toupper(getchar())) != '\n' & p < message + MAX_LEN) {
+    while ((c = toupper(getchar())) != '\n' && p < message + MAX_LEN - 1) {
         if (isalpha(c))
             *p++ = c;
     }
+    *p = '\0';
     if (is_palindrome(message)) {
         printf("Palindrome\n");
         return 0;

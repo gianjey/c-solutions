@@ -13,6 +13,6 @@ int main(void)
     real = r * cos(theta);
     imag = r * sin(theta);
 
-    printf("%g %c %gi\n", real, imag < 0 ? '-' : '+', imag);
+    printf("%g %c %gi\n", real, imag < 0 ? '-' : '+', fabs(imag));
     return 0;
 }

@@ -6,20 +6,21 @@
 #define STACK_SIZE 100
 
 /* external variables */
-char contents[STACK_SIZE] = {0};
+int contents[STACK_SIZE] = {0};
 int top = 0;
 
 void make_empty(void);
 bool is_empty(void);
 bool is_full(void);
-void push(char i);
-char pop(void);
+void push(int i);
+int pop(void);
 void stack_overflow(void);
 void stack_underflow(void);
 
 int main(void) {
 
-    char c, op1, op2;
+    char c;
+    int op1, op2;
 
     while(true) {
 
@@ -43,6 +44,7 @@ int main(void) {
                               push(op1 / op2);
                               break;
                     case '=': printf("Value of expression: %d\n", pop());
+                              make_empty();
                               break;
                     case ' ': break;
                     default:  exit(EXIT_FAILURE);
@@ -62,7 +64,7 @@ bool is_full(void) {
     return top == STACK_SIZE;
 }
 
-void push(char i) {
+void push(int i) {
 
     if (is_full())
         stack_overflow();
@@ -70,7 +72,7 @@ void push(char i) {
         contents[top++] = i;
 }
 
-char pop(void) {
+int pop(void) {
 
     if (is_empty())
         stack_underflow();

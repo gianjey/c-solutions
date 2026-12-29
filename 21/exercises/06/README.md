@@ -54,9 +54,13 @@ standard header files must not reuse names of macros contained within.
 The `_ctype` array will contain bitfields of length 8 which describe the
 properties of the characters passed into them.
 
-`_ctype[9]` is a whitespace character and will have bit 5 set: `0010_0000`.  
-`_ctype[32]` will likewise be defined as a whitespace character: `0010_0000`.
-`_ctype[65]` is an uppercase character, having its 0 bit set: `0000_0001`.
+`_ctype[9]` is a control character and a whitespace character, so it has bits 3
+and 5 set (`_CONTROL|_SPACE`): `0010_1000`.  
+`_ctype[32]` is a whitespace character and the space character, so it has bits 5
+and 7 set (`_SPACE|_BLANK`, the latter is what makes `isprint` true):
+`1010_0000`.  
+`_ctype[65]` is an uppercase letter and a hexadecimal digit, so it has bits 0
+and 6 set (`_UPPER|_HEX`): `0100_0001`.  
 `_ctype[94]` is a punctuation character, having its bit 4 set: `0001_0000`.
 
 #### (c)

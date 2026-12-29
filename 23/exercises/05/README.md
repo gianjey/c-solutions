@@ -10,11 +10,14 @@ function returns -1.
 ```c
 long int hexstringtolong(char *s)
 {
-    while (*s)
+    char *p = s;
+    if (*p == '\0')
+        return -1;
+    while (*p)
     {
-        if (!isxdigit(*s))
+        if (!isxdigit(*p))
             return -1;
-        s++;
+        p++;
     }
     return strtol(s, NULL, 16);
 }

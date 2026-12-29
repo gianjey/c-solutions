@@ -23,18 +23,18 @@ int main(void) {
     printf("Enter parentheses and/or braces: ");
     
     while ((c = getchar()) != '\n') {
-        if (c == '}' && pop() != '{') {
+        if (c == '}' && (is_empty() || pop() != '{')) {
             printf("Parentheses/braces are not nested properly\n");
             return 0;
         }
-        else if (c == ')' && pop() != '(') {
+        else if (c == ')' && (is_empty() || pop() != '(')) {
             printf("Parentheses/braces are not nested properly\n");
             return 0;
         } else if (c == '(' || c == '{')
             push(c);
     }
     
-    if (!is_empty) {
+    if (!is_empty()) {
         printf("Parentheses/braces are not nested properly\n");
         return 0;
     }
@@ -66,8 +66,7 @@ char pop(void) {
 
     if (is_empty())
         stack_underflow();
-    else
-        return contents[--top];
+    return contents[--top];
 }
 
 void stack_overflow(void) {

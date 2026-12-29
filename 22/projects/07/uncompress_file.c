@@ -16,14 +16,12 @@ int main(int argc, char *argv[])
         exit(EXIT_FAILURE);
     }
 
-    p = argv[1];
-    while (*p++)
-        ;
-    while (p >= argv[1] && *p != '.')
+    p = argv[1] + strlen(argv[1]);
+    while (p > argv[1] && *p != '.')
         p--;
-    if (strcmp(p, ".rle") != 0)
+    if (p == argv[1] || strcmp(p, ".rle") != 0)
     {
-        fprintf(stderr, "USAGE: %s compressed-file.rle\n", argv[1]);
+        fprintf(stderr, "USAGE: %s compressed-file.rle\n", argv[0]);
         exit(EXIT_FAILURE);
     }
         
@@ -34,8 +32,9 @@ int main(int argc, char *argv[])
         exit(EXIT_FAILURE);
     }
 
-    outfile = malloc(strlen(argv[1]) - 4);
+    outfile = malloc(strlen(argv[1]) - 3);
     strncpy(outfile, argv[1], strlen(argv[1]) - 4);
+    outfile[strlen(argv[1]) - 4] = '\0';
 
     if ((fpout = fopen(outfile, "wb")) == NULL)
     {

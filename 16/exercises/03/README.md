@@ -20,7 +20,7 @@ its arguments (both `complex` structures), then returns the result (another
 struct complex {
     double real;
     double imaginary;
-}
+};
 ```
 
 #### (b)

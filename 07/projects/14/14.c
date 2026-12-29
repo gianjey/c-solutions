@@ -11,7 +11,7 @@ int main(void) {
     while (fabs((y + x / y) / 2 - y) > .00001 * y)
         y = (y + x / y) / 2;
 
-    printf("Square root: %f\n", y);
+    printf("Square root: %g\n", y);
 
     return 0;
 }

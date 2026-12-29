@@ -29,7 +29,6 @@ int main(void) {
             return 0;
         }
     }
-    i++;
     print(times[i]);
     return 0;
 }

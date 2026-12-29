@@ -11,24 +11,24 @@ int main(void) {
     p = word1;
 
     printf("Enter first word: ");
-    while ((c = getchar()) != '\n' && p < word1 + 80) {
+    while ((c = getchar()) != '\n' && p < word1 + 79) {
         if (isalpha(c)) {
             *p = toupper(c);
             p++;
         }
     }
-    p = '\0';
+    *p = '\0';
 
     p = word2;
 
     printf("Enter second word: ");
-    while ((c = getchar()) != '\n' && p < word2 + 80) {
+    while ((c = getchar()) != '\n' && p < word2 + 79) {
         if (isalpha(c)) {
             *p = toupper(c);
             p++;
         }
     }
-    p = '\0';
+    *p = '\0';
 
     if (are_anagrams(word1, word2)) {
         printf("The words are anagrams.\n");
@@ -53,7 +53,7 @@ bool are_anagrams(const char *word1, const char *word2) {
         word2++;
     }
 
-    while (*p) {
+    while (p < letters + 26) {
         if (*p != 0)
             return false;
         p++;

@@ -87,7 +87,7 @@ Item pop(Stack s)
 
 Item peek(Stack s)
 {
-    if (is_empty(s)
+    if (is_empty(s))
         terminate("Error in peek: stack is empty.");
     return s->top->data;
 }

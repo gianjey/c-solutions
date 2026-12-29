@@ -7,7 +7,8 @@ int main(int argc, char *argv[])
 {
     FILE *fp;
     char area[3+1], local[3+1], exact[4+1];
-    char i, c;
+    char i;
+    int c;
     bool complete;
 
     if (argc != 2)

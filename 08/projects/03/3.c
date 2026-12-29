@@ -1,31 +1,36 @@
 /* Checks numbers for repeated digits */
 
+#include <stdbool.h>      /* C99 only */
 #include <stdio.h>
 
 int main(void) {
 
-    int digit, i, occurrences[10] = {0};
+    bool digit_seen[10];
+    int digit, i;
     long n;
 
     printf("Enter a number: ");
     scanf("%ld", &n);
 
-    do {        
+    while (n > 0) {
+        for (i = 0; i < 10; i++)
+            digit_seen[i] = false;
+
         while (n > 0) {
             digit = n % 10;
-            occurrences[digit]++;
+            if (digit_seen[digit])
+                break;
+            digit_seen[digit] = true;
             n /= 10;
         }
-    
-        printf("Digit:\t\t 0  1  2  3  4  5  6  7  8  9\n");
-        printf("Occurrences:\t");
 
-        for (i = 0; i < 10; i++) {
-            printf("%2d ", occurrences[i]);
-            occurrences[i] = 0;
-        }
-        printf("\nEnter a number: ");
+        if (n > 0)
+            printf("Repeated digit\n");
+        else
+            printf("No repeated digit\n");
+
+        printf("Enter a number: ");
         scanf("%ld", &n);
-    } while (n > 0);
+    }
     return 0;
 }

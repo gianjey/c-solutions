@@ -20,7 +20,7 @@ struct shape {
 
 If the value of `shape_kind` is `RECTANGLE`, the `height` and `width` members
 store the dimensions of a rectangle. If the value of `shape_kind` is `CIRCLE`,
-the `radium` member stores the radius of a circle. Indicate which of the
+the `radius` member stores the radius of a circle. Indicate which of the
 following statements are legal, and show how to repair the ones that aren't:
 
 (a) `s.shape_kind = RECTANGLE;`  

@@ -18,6 +18,7 @@ then assign `p` to it once `p` has been deallocated:
 ```c
 struct node *next_node;
 
+p = first;
 while (p != NULL) {
     next_node = p->next;
     free(p);

@@ -15,7 +15,6 @@
 #include <stdio.h>
 #include <stdlib.h> /* malloc etc, exit */
 #include "readline.h"
-#include "quicksort.h"
 #include "inventory.h"
 
 int max_parts = 10;

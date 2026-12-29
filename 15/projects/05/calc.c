@@ -6,7 +6,7 @@
 
 int main(void) {
 
-    char c, op1, op2;
+    int c, op1, op2;
 
     while(true) {
 
@@ -30,6 +30,7 @@ int main(void) {
                               push(op1 / op2);
                               break;
                     case '=': printf("Value of expression: %d\n", pop());
+                              make_empty();
                               break;
                     case ' ': break;
                     default:  exit(EXIT_FAILURE);

@@ -14,8 +14,12 @@ string `"d\xe9j\xe0 vu"`.
 
 ### Solution
 
-(a) `C\xf4te d'Azur`  
-(b) `cr\xe8me br\xfbl\xe9e`  
-(c) `cr\xe9me fra\xeeche`  
-(d) `Fahrvergn\xfcgen`  
-(e) `t\xeate-\xe0-t\xeate`
+(a) `"C\xf4te d'Azur"`  
+(b) `"cr\xe8me br\xfbl\xe9" "e"`  
+(c) `"cr\xe8me fra\xee" "che"`  
+(d) `"Fahrvergn\xfcgen"`  
+(e) `"t\xeate-\xe0-t\xeate"`
+
+NB: In (b) and (c) the literal is split in two adjacent string literals,
+otherwise the following `e` or `c` would be taken as part of the hexadecimal
+escape sequence.

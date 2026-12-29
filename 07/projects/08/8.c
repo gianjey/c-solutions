@@ -19,6 +19,7 @@ int main(void) {
 
     printf("Enter a 12-hour time with AM/PM indicator: ");
     scanf("%d :%d %c", &hour, &minute, &c);
+    hour = (hour == 12 ? 0 : hour);
     user_time = (((toupper(c) == 'P' ? 12 : 0) + hour) * 60) + minute;
 
     printf("Closest departure time is ");

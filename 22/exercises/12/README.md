@@ -30,7 +30,7 @@ int count_periods(const char *filename)
 {
     FILE *fp;
     int n = 0;
-    char c;
+    int c;
 
     if ((fp = fopen(filename, "r")) != NULL) {
         while ((c = fgetc(fp)) != EOF)

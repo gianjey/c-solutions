@@ -8,6 +8,6 @@ Write a function that returns a random `double` value *d* in the range 0.0 <=
 ```c
 double rand_double(void)
 {
-    return (double) rand() / (RAND_MAX + 1)
+    return (double) rand() / (RAND_MAX + 1.0);
 }
 ```

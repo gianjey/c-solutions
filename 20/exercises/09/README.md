@@ -12,6 +12,23 @@ int count_ones(unsigned char ch);
 
 ### Solution
 
+#### (a)
+
+```c
+int count_ones(unsigned char ch)
+{
+    int count = 0;
+    while (ch != 0)
+    {
+        count += ch & 1;
+        ch >>= 1;
+    }
+    return count;
+}
+```
+
+#### (b)
+
 ```c
 int count_ones(unsigned char ch)
 {

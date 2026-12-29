@@ -7,7 +7,7 @@ int main(int argc, char *argv[])
     FILE *fpin, *fpout;
     char *outfile;
     /* amount must be unsigned char to read/write to file.                */
-    /* This program will fail to compress more than 255 sequential bytes. */
+    /* Runs longer than 255 bytes are split into several count/byte pairs. */
     unsigned char byte, next_byte, amount;
     /* position must be long int for ftell */
     long int position;
@@ -39,7 +39,8 @@ int main(int argc, char *argv[])
     {
         amount = 1;
         position = ftell(fpin);
-        while (fread(&next_byte, sizeof(unsigned char), 1, fpin) > 0 &&
+        while (amount < 255 &&
+               fread(&next_byte, sizeof(unsigned char), 1, fpin) > 0 &&
                byte == next_byte)
         {
             amount++;

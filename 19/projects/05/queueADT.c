@@ -50,7 +50,8 @@ void queue_remove_head(Queue q)
 {
     if (!queue_is_empty(q))
     {
-        q->removal_index++;
+        q->removal_index = ((q->removal_index + 1) == QUEUE_SIZE)
+            ? 0 : q->removal_index + 1;
         q->items--;
     } else 
         queue_underflow();

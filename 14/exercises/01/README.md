@@ -17,8 +17,8 @@ fail.
 #define CUBE(x) ((x)*(x)*(x))
 ```
 
-Only arguments which would evaluate to a numeric type would work under this
-macro.
+The macro evaluates its argument three times, so it fails for arguments with
+side effects, such as `CUBE(i++)`.
 
 #### (b)
 
@@ -26,8 +26,8 @@ macro.
 #define MOD4(n) ((n)%4)
 ```
 
-Only arguments which would evalute to a numeric type would work under this
-macro.
+The macro works only for arguments of an integer type, since the `%` operator
+can't be applied to floating-point operands.
 
 #### (c)
 
@@ -35,5 +35,5 @@ macro.
 #define SMALL_PRODUCT(x, y) (((x)*(y))<100 ? 1 : 0)
 ```
 
-Only arguments which would evaluate to a numeric type would work under this
-macro.
+The macro works for arguments of any arithmetic type, as each argument is
+evaluated only once. It fails only if the product overflows.

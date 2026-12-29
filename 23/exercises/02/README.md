@@ -23,10 +23,10 @@ Use the `fma` function to perform the multiplications and additions.
 double evaluate_polynomial(double a[], int n, double x)
 {
     int i = n;
-    double sum = fma(a[i], x, a[i--]);
+    double sum = a[i--];
     while (i >= 0)
     {
-        sum += fma(sum, x, a[i--]);
+        sum = fma(sum, x, a[i--]);
     }
     return sum;
 }

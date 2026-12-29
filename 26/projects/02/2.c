@@ -18,5 +18,5 @@ void f1(void)
 
 void f2(void)
 {
-    printf("Folks!\n");
+    printf("folks!\n");
 }

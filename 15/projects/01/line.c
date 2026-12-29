@@ -44,10 +44,8 @@ void write_line(void) {
             putchar(line[i]);
         else {
             spaces_to_insert = extra_spaces / (num_words - 1);
-            if (more_space_toggle && extra_spaces > 0) {
+            if (more_space_toggle && extra_spaces % (num_words - 1) != 0)
                 spaces_to_insert++;
-                more_space_toggle = !more_space_toggle;
-            }
             for (j = 1; j <= spaces_to_insert + 1; j++)
                 putchar(' ');
             extra_spaces -= spaces_to_insert;

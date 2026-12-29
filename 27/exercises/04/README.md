@@ -1,4 +1,4 @@
-### Exericse 27.04
+### Exercise 27.04
 
 (C99) Assume that the following variable declarations are in effect:
 
@@ -7,7 +7,7 @@ int i;
 float f;
 double d;
 long double ld;
-float complex dc;
+float complex fc;
 double complex dc;
 long double complex ldc;
 ```

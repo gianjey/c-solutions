@@ -10,4 +10,6 @@ variable; where should it be declared?
 
 ### Solution
 
-See `inventory.c`.
+See `inventory.c`. The `jmp_buf` variable should be declared as an external
+variable (outside any function), so that it's visible both in `main` and in the
+functions that will call `longjmp`.

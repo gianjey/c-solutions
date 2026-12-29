@@ -20,12 +20,12 @@ The structure is identical to `c`, except that each member has been divided by
 0.7 (with the result truncated to an integer). However, there are three special
 cases: (1) If all members of `c` are zero, the function returns a color whose
 members all have the value 3. (2) If any member of `c` is greater than 0 but
-less than 3, it is repaced by 3 before the division by 0.7. (3) If dividing by
+less than 3, it is replaced by 3 before the division by 0.7. (3) If dividing by
 0.7 causes a member to exceed 255, it is reduced to 255.
 
 (e) `struct color darker(struct color c);`  
 Returns a `color` structure that represents a darker version of the color `c`.
-The structure is identical to `c`, except that each member has been multiplies
+The structure is identical to `c`, except that each member has been multiplied
 by 0.7 (with the result truncated to an integer).
 
 ### Solution
@@ -65,6 +65,7 @@ int getRed(struct color c) {
 bool equal_color(struct color color1, struct color color2) {
     return (color1.red == color2.red && color1.green == color2.green &&
         color1.blue == color2.blue);
+}
 ```
 
 #### (d)
@@ -83,7 +84,7 @@ struct color brighter(struct color c) {
 
     c.red = (int) c.red / 0.7;
     c.green = (int) c.green / 0.7;
-    c.blue = (int_ c.blue / 0.7;
+    c.blue = (int) c.blue / 0.7;
 
     if (c.red > 255)
         c.red = 255;

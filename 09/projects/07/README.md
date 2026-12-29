@@ -6,7 +6,7 @@ The `power` function of Section 9.6 can be made faster by having it calculate
 computed using only two multiplications instead of three. As it happens, this
 technique can be used even when *n* is not a power of 2. If *n* is evem we use
 the formula *x*<sup>*n*</sup> = (*x*<sup>*n*/2</sup>)<sup>2</sup>. If *n* is
-odd, then *x*<sup>*n* = *x* x *x*<sup>*n*-1</sup>. Write a recursive function
+odd, then *x*<sup>*n*</sup> = *x* x *x*<sup>*n*-1</sup>. Write a recursive function
 that computes *x*<sup>*n*</sup>. (The recursion ends when *n* = 0, in which case
 the function returns 1.) To test your function, write a program that asks the
 user to enter values for *x* and *n*, calls `power` to compute

@@ -30,19 +30,23 @@ void generate_random_walk(char grid[10][10]) {
 
     srand((unsigned) time(NULL));
 
-   
+    for (i = 0; i < 10; i++)
+        for (j = 0; j < 10; j++)
+            grid[i][j] = '.';
+    i = j = 0;
+
     grid[i][j] = letter++;
 
     while (letter <= 'Z') {
         up = down = left = right = move = 0;
 
-        if (j + 1 < 10 && grid[i][j + 1] == 0)
+        if (j + 1 < 10 && grid[i][j + 1] == '.')
             up = 1;
-        if (j - 1 >= 0 && grid[i][j - 1] == 0)
+        if (j - 1 >= 0 && grid[i][j - 1] == '.')
             down = 1;
-        if (i + 1 < 10 && grid[i + 1][j] == 0)
+        if (i + 1 < 10 && grid[i + 1][j] == '.')
             right = 1;
-        if (i - 1 >= 0 && grid[i - 1][j] == 0)
+        if (i - 1 >= 0 && grid[i - 1][j] == '.')
             left = 1;
 
         if (up + down + left + right == 0)
@@ -84,8 +88,6 @@ void print_array(char grid[10][10]) {
 
     for (i = 0; i < 10; i++) {
         for (j = 0; j < 10; j++) {
-            if (grid[i][j] == 0) 
-                grid[i][j] = '.';
             printf("%c ", grid[i][j]);
         }
         printf("\n");

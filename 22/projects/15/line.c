@@ -64,6 +64,8 @@ void write_line(FILE *fp)
 
 void flush_line(FILE *fp)
 {
-  if (line_len > 0)
+  if (line_len > 0) {
     fputs(line, fp);
+    putc('\n', fp);
+  }
 }

@@ -6,6 +6,5 @@ the variable `n`.
 ### Solution
 
 ```c
-r = rand() % 4;
-n = r == 0 ? 7 : r == 1 ? 11 : r == 2 ? 15 : 19;
+n = 7 + 4 * (rand() % 4);
 ```

@@ -6,6 +6,7 @@
 
 int compare_words(const void *w1, const void *w2);
 void *my_malloc(size_t bytes);
+int read_line(char str[], int n);
 
 int main(void)
 {
@@ -17,10 +18,8 @@ int main(void)
     for (i = 0; ; i++) {
 
         word = (char *) my_malloc((size_t)WORD_LEN + 1);
-        printf("Enter a word: ");
-        fgets(word, WORD_LEN + 1, stdin);
-        if (word[strlen(word) - 1] == '\n')
-            word[strlen(word) - 1] = '\0';
+        printf("Enter word: ");
+        read_line(word, WORD_LEN);
 
         if (word[0] == '\0')
             break;
@@ -59,4 +58,15 @@ void *my_malloc(size_t bytes)
 int compare_words(const void *w1, const void *w2)
 {
     return strcmp(*(char **)w1, *(char **)w2);
+}
+
+int read_line(char str[], int n)
+{
+    int ch, i = 0;
+
+    while ((ch = getchar()) != '\n' && ch != EOF)
+        if (i < n)
+            str[i++] = ch;
+    str[i] = '\0';
+    return i;
 }

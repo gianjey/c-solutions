@@ -1,13 +1,13 @@
 #include <stdio.h>
-#include <string.h> /* strchr */
+#include <ctype.h> /* iscntrl */
 
 int main(void)
 {
-    char c;
+    int c;
 
     while ((c = getchar()) != EOF)
     {
-        if (strchr("\a\b\f\r\t\v", c) != NULL)
+        if (iscntrl(c) && c != '\n')
             putchar('?');
         else
             putchar(c);

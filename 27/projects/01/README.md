@@ -10,7 +10,7 @@ variables `a`, `b` and `c`).
 roots. If the discriminant is negative, have the program display the roots in
 the same way as before. If it's nonnegative, have the program display the roots
 as real numbers (without an imaginary part). For example, if the quadratic
-equation is *x*<sup>2</sup> + *x* + 2 = 0, the output of the program would be
+equation is *x*<sup>2</sup> + *x* - 2 = 0, the output of the program would be
 
 ```
 root1 = 1

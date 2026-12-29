@@ -4,7 +4,7 @@
 int main(int argc, char *argv[])
 {
     FILE *fpin, *fpout;
-    char c;
+    int c;
 
     if (argc != 3)
     {

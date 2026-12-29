@@ -6,7 +6,7 @@ const struct {
     char *country;
     int code;
 } country_codes[] =
-    {{"Argentina",            54}, {"Bangladesh",     889},
+    {{"Argentina",            54}, {"Bangladesh",     880},
      {"Brazil",               55}, {"Burma (Myanmar)", 95},
      {"China",                86}, {"Colombia",        57},
      {"Congo, Dem. Rep. of", 243}, {"Egypt",           20},

@@ -56,9 +56,9 @@ int main(void) {
 
     printf("Enter a number: ");
     while ((c = getchar()) != '\n') {
-        if (isdigit(c)) {
+        if (isdigit(c) && position < MAX_DIGITS) {
             process_digit(c - '0', position);
-            position += 4;
+            position++;
         }
     }
     print_digits_array();
@@ -91,7 +91,7 @@ void process_digit(int digit, int position) {
    for (i = 0; i < 7; i++) {
        if (segments[digit][i]) {
            row = segment_grid[i][0];
-           col = segment_grid[i][1] + position;
+           col = segment_grid[i][1] + position * 4;
            digits[row][col] = i % 3 == 0 ? '_' : '|';
        }
    }

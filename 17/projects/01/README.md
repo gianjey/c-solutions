@@ -8,4 +8,4 @@ Repeat the double step each time the array becomes full.
 
 ### Solution
 
-See `1.c`.
+See `inventory.c`.

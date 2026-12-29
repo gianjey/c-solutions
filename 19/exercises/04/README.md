@@ -14,4 +14,5 @@ See `stack.c` and `stack.h`.
 
 #### (b)
 
-See `stack2.c` and `stack.h`.
+See `stack2.c` and `stack2.h` (the linked-list version of `stack.h`: the `Stack`
+structure is different, so it needs its own header).

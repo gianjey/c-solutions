@@ -2,18 +2,18 @@
 
 int main(void) {
 
-    float largest = 0.0f;
-    float current;
+    double largest = 0.0;
+    double current;
 
     do {
         printf("Enter a number: ");
-        scanf("%f", &current);
+        scanf("%lf", &current);
 
         if (current > largest)
             largest = current;
     } while (current > 0);
 
-    printf("\nThe largest number entered was %f\n", largest);
+    printf("\nThe largest number entered was %g\n", largest);
 
     return 0;
 }

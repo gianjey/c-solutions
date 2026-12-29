@@ -3,6 +3,7 @@
 #include "readline.h"
 #include "quicksort.h"
 
+struct part inventory[MAX_PARTS];
 int num_parts = 0;
 
 int find_part(int number);
