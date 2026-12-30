@@ -76,13 +76,16 @@ programmazione.
 
 ## Galleria
 
-I programmi sono programmi da console. Queste sono esecuzioni reali di quattro
-di essi, compilati dai sorgenti di questo repository:
+I programmi sono programmi da console. Queste sono esecuzioni reali di sette
+di essi, compilati dai sorgenti di questo repository (gli ultimi tre il
+30 dicembre 2026 con MinGW gcc 15.2):
 
 | | |
 |---|---|
-| <img src="images/ch06-calendar.png" width="400"><br>[`06/projects/08`](06/projects/08): calendario di un mese | <img src="images/ch08-magic-square.png" width="400"><br>[`08/projects/17`](08/projects/17): quadrato magico di ordine dispari |
-| <img src="images/ch08-random-walk.png" width="400"><br>[`08/projects/09`](08/projects/09): cammino casuale su una griglia 10 × 10 | <img src="images/ch10-seven-segment.png" width="400"><br>[`10/projects/07`](10/projects/07): numero mostrato con cifre a sette segmenti |
+| <img src="images/ch06-calendar.png" alt="Output su console del calendario di un mese" width="400"><br>[`06/projects/08`](06/projects/08): calendario di un mese | <img src="images/ch08-magic-square.png" alt="Output su console di un quadrato magico 5 per 5" width="400"><br>[`08/projects/17`](08/projects/17): quadrato magico di ordine dispari |
+| <img src="images/ch08-random-walk.png" alt="Output su console di un cammino casuale tracciato con lettere su una griglia 10 per 10" width="400"><br>[`08/projects/09`](08/projects/09): cammino casuale su una griglia 10 × 10 | <img src="images/ch10-seven-segment.png" alt="Output su console di un numero disegnato con cifre a sette segmenti" width="400"><br>[`10/projects/07`](10/projects/07): numero mostrato con cifre a sette segmenti |
+| <img src="images/ch10-poker.png" alt="Sessione su console del programma del poker: si inseriscono cinque carte e la mano viene classificata" width="400"><br>[`10/projects/03`](10/projects/03): mani di poker classificate dalle carte inserite | <img src="images/ch17-inventory.png" alt="Sessione su console dell'inventario dei pezzi: i pezzi vengono inseriti, cercati, aggiornati ed elencati" width="400"><br>[`17/projects/01`](17/projects/01): archivio di pezzi tenuto in un array allocato dinamicamente |
+| <img src="images/ch22-hex-dump.png" alt="Output su console del dump di un file: offset, byte in esadecimale e caratteri" width="400"><br>[`22/projects/06`](22/projects/06): un file mostrato come byte e caratteri (qui il sorgente del programma stesso; tagliato dopo 120 byte) | |
 
 ## Revisione e correzioni
 

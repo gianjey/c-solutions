@@ -75,13 +75,16 @@ projects.
 
 ## Gallery
 
-The programs are console programs. These are real runs of four of them, built
-from the sources in this repository:
+The programs are console programs. These are real runs of seven of them, built
+from the sources in this repository (the last three on 30 December 2026 with
+MinGW gcc 15.2):
 
 | | |
 |---|---|
-| <img src="images/ch06-calendar.png" width="400"><br>[`06/projects/08`](06/projects/08): one-month calendar | <img src="images/ch08-magic-square.png" width="400"><br>[`08/projects/17`](08/projects/17): magic square of odd size |
-| <img src="images/ch08-random-walk.png" width="400"><br>[`08/projects/09`](08/projects/09): random walk on a 10 × 10 grid | <img src="images/ch10-seven-segment.png" width="400"><br>[`10/projects/07`](10/projects/07): number shown with seven-segment digits |
+| <img src="images/ch06-calendar.png" alt="Console output of the one-month calendar" width="400"><br>[`06/projects/08`](06/projects/08): one-month calendar | <img src="images/ch08-magic-square.png" alt="Console output of a 5 by 5 magic square" width="400"><br>[`08/projects/17`](08/projects/17): magic square of odd size |
+| <img src="images/ch08-random-walk.png" alt="Console output of a random walk traced with letters on a 10 by 10 grid" width="400"><br>[`08/projects/09`](08/projects/09): random walk on a 10 × 10 grid | <img src="images/ch10-seven-segment.png" alt="Console output of a number drawn with seven-segment digits" width="400"><br>[`10/projects/07`](10/projects/07): number shown with seven-segment digits |
+| <img src="images/ch10-poker.png" alt="Console session of the poker program: five cards are entered and the hand is classified" width="400"><br>[`10/projects/03`](10/projects/03): poker hands classified from the cards entered | <img src="images/ch17-inventory.png" alt="Console session of the parts inventory: parts are inserted, searched, updated and listed" width="400"><br>[`17/projects/01`](17/projects/01): parts database kept in a dynamically allocated array |
+| <img src="images/ch22-hex-dump.png" alt="Console output of the file dump: offset, bytes in hexadecimal and characters" width="400"><br>[`22/projects/06`](22/projects/06): a file shown as bytes and characters (here the program's own source; cut after 120 bytes) | |
 
 ## Review and corrections
 
